@@ -1,0 +1,700 @@
+/* ============================================================================
+   BANCO HORIZON S.A. — APRESENTAÇÃO EXECUTIVA PAISAGEM (16:9) v3.0
+   Arquivo: css/slides.css
+   Objetivo: Renderização fiel dos 10 slides do deck corporativo em formato
+             paisagem 16:9, temas escuro/claro, foco visível e impressão.
+   ============================================================================ */
+
+:root {
+  --bg-page: #070e1a;
+  --bg-slide: #0e1729;
+  --bg-card: #152238;
+  --bg-card-alt: #1a2a44;
+  --bg-subtle: rgba(148, 163, 184, 0.08);
+  --border-color: rgba(148, 163, 184, 0.22);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-sky: #38bdf8;
+  --accent-sky-strong: #0ea5e9;
+  --accent-sky-soft: rgba(56, 189, 248, 0.15);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.15);
+  --accent-amber: #fbbf24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.15);
+  --accent-coral: #fb7185;
+  --accent-coral-soft: rgba(251, 113, 133, 0.15);
+
+  --on-accent: #07111f;
+  --focus-ring: #38bdf8;
+  --shadow-slide: 0 24px 60px rgba(2, 6, 23, 0.65);
+  --transition: 0.22s ease;
+}
+
+[data-theme="light"] {
+  --bg-page: #e2e8f0;
+  --bg-slide: #ffffff;
+  --bg-card: #f8fafc;
+  --bg-card-alt: #f1f5f9;
+  --bg-subtle: rgba(15, 23, 42, 0.05);
+  --border-color: rgba(15, 23, 42, 0.16);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --accent-sky: #0369a1;
+  --accent-sky-strong: #0284c7;
+  --accent-sky-soft: rgba(3, 105, 161, 0.11);
+  --accent-emerald: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.12);
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.12);
+  --accent-coral: #be123c;
+  --accent-coral-soft: rgba(190, 18, 60, 0.12);
+
+  --on-accent: #ffffff;
+  --focus-ring: #0369a1;
+  --shadow-slide: 0 20px 50px rgba(15, 23, 42, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 40%),
+              var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+code,
+pre {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Barra superior discreta de utilidades */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 10%;
+  background: linear-gradient(90deg, var(--accent-sky-strong), var(--accent-emerald));
+  z-index: 60;
+  transition: width 0.28s ease;
+}
+
+.deck-topbar {
+  height: 54px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-slide) 86%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+}
+
+.dot-btn:hover {
+  border-color: var(--accent-sky);
+  color: var(--accent-sky);
+}
+
+.dot-btn.active {
+  background: var(--accent-sky-strong);
+  border-color: var(--accent-sky-strong);
+  color: var(--on-accent);
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.tool-btn:hover {
+  border-color: var(--accent-sky);
+}
+
+/* Palco Paisagem 16:9 centralizado */
+.deck-stage {
+  min-height: calc(100vh - 54px);
+  display: grid;
+  place-items: center;
+  padding: 16px 22px;
+}
+
+.slide-deck {
+  position: relative;
+  width: min(1240px, calc(100vw - 44px), calc((100vh - 90px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: var(--bg-slide);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-slide);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 22px 30px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 42%),
+              var(--bg-slide);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Cabeçalho interno do slide */
+.slide-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.slide-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.slide-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-sky);
+}
+
+.slide-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-sky-soft);
+  color: var(--accent-sky);
+}
+
+.slide-head h1,
+.slide-head h2 {
+  font-size: clamp(1.18rem, 1.85vw, 1.56rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.slide-subtitle {
+  font-size: clamp(0.78rem, 1.05vw, 0.9rem);
+  color: var(--text-secondary);
+}
+
+/* Corpo do slide (flexível sem estourar 16:9) */
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Grades reutilizáveis em paisagem */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-highlight {
+  border-color: var(--accent-sky);
+  background: linear-gradient(180deg, var(--accent-sky-soft), var(--bg-card));
+}
+
+.card-alert {
+  border-color: var(--accent-coral);
+  background: linear-gradient(180deg, var(--accent-coral-soft), var(--bg-card));
+}
+
+.card-emerald {
+  border-color: var(--accent-emerald);
+  background: linear-gradient(180deg, var(--accent-emerald-soft), var(--bg-card));
+}
+
+.card-amber {
+  border-color: var(--accent-amber);
+  background: linear-gradient(180deg, var(--accent-amber-soft), var(--bg-card));
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-sky-soft);
+  color: var(--accent-sky);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.num-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--accent-sky);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-sky-soft);
+  color: var(--accent-sky);
+}
+
+.badge-emerald {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+
+.badge-amber {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.badge-coral {
+  background: var(--accent-coral-soft);
+  color: var(--accent-coral);
+}
+
+.card h3 {
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.card p,
+.card li {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.card ul {
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.meta-foot strong {
+  color: var(--accent-sky);
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Banners horizontais */
+.banner-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+}
+
+.score-big {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-sky);
+}
+
+.score-big small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Blocos de código e citações */
+.code-block {
+  background: #020617;
+  color: #7dd3fc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.quote-box {
+  background: var(--bg-card-alt);
+  border-left: 3px solid var(--accent-sky);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.dialogue-row {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.74rem;
+}
+
+.dialogue-row strong {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--accent-sky);
+  margin-bottom: 2px;
+}
+
+/* Lista compacta da matriz QA T1-T11 */
+.qa-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qa-mini-item {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  font-size: 0.73rem;
+}
+
+.qa-mini-item strong {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.qa-mini-item span {
+  color: var(--text-secondary);
+}
+
+/* Links no Slide 10 */
+.link-url {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--accent-sky);
+  word-break: break-all;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-url:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================================
+   RODAPÉ NO FINAL DE CADA SLIDE (NOME + SETAS ANTERIOR E PRÓXIMO)
+   ============================================================================ */
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.footer-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-author strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.slide-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.slide-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), opacity var(--transition);
+}
+
+.slide-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent-sky);
+  background: var(--accent-sky-soft);
+  color: var(--accent-sky);
+}
+
+.slide-nav-btn.primary:not(:disabled) {
+  background: linear-gradient(135deg, var(--accent-sky-strong), var(--accent-sky));
+  border-color: transparent;
+  color: var(--on-accent);
+}
+
+.slide-nav-btn.primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  color: var(--on-accent);
+}
+
+.slide-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.slide-counter {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 6px;
+  min-width: 54px;
+  text-align: center;
+}
+
+/* Responsividade em telas menores */
+@media (max-width: 1024px) {
+  .deck-stage {
+    padding: 12px;
+  }
+  .slide-deck {
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 540px;
+  }
+  .slide {
+    position: relative;
+    display: none;
+    padding: 20px;
+  }
+  .slide.active {
+    display: flex;
+  }
+  .grid-4,
+  .grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .deck-dots {
+    display: none;
+  }
+  .grid-4,
+  .grid-5,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .slide-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .slide-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Impressão em paisagem (1 slide por página) */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.5cm;
+  }
+  body {
+    background: #ffffff;
+  }
+  .progress-bar,
+  .deck-topbar,
+  .slide-nav {
+    display: none !important;
+  }
+  .deck-stage {
+    display: block;
+    padding: 0;
+  }
+  .slide-deck {
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    aspect-ratio: auto;
+  }
+  .slide {
+    position: relative !important;
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    page-break-after: always;
+    break-after: page;
+    min-height: 94vh;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 12px;
+  }
+}
